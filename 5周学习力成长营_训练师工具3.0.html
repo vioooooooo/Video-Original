@@ -2072,7 +2072,7 @@ function workCheckHTML() {
       <span class="muted">点“已交”时记为：</span>
       <div class="seg" id="subMode"><button data-v="ontime" class="${subMode === 'ontime' ? 'on' : ''}">按时提交</button><button data-v="now" class="${subMode === 'now' ? 'on' : ''}">现在提交</button></div>
       <span class="sp" style="flex:1"></span>
-      <button class="btn sm" id="parseMsg">粘贴群消息识别</button><button class="btn sm" id="pubTask">复制提醒</button><button class="btn sm" id="dcAll" title="给今天已交费曼的孩子各导出一张打卡图">导出打卡图</button><button class="btn sm pri" id="toDaily">整班日报</button>
+      <button class="btn sm" id="parseMsg">粘贴群消息识别</button><button class="btn sm" id="pubTask">复制提醒</button><button class="btn sm" id="dcAll" title="导出选中学员（未选则全班）今日打卡图，多张打包为zip">导出打卡图</button><button class="btn sm pri" id="toDaily">整班日报</button>
     </div>
     <div class="mxwrap"><table class="rec">
       <thead><tr><th class="ck"><input type="checkbox" id="selAllCb" ${UI.sel.size && UI.sel.size === stu.length ? 'checked' : ''} aria-label="全选"></th><th class="nm">学员</th><th>定制卡</th><th>费曼评价</th><th>老师评语</th><th>关键词</th></tr></thead>
@@ -2937,13 +2937,37 @@ async function exportDayCard(sid, n, d, quiet) {
   try { download(`打卡_${s.name}_W${n}${['周一', '周二', '周三', '周四'][d]}.png`, await svgToPNG(svg)); if (!quiet) toast('打卡图已导出'); return true; }
   catch (e) { console.error(e); toast(`导出失败：${e.message}。请用 Chrome/Edge 打开。`, 'err'); return false; }
 }
-async function exportDayCardsAll(n, d) {
-  const list = activeStudents().filter(s => fyOf3(getCk(s.id, n, d)) !== 'none');
-  if (!list.length) { toast('今天还没有人交费曼', 'err'); return; }
-  let ok = 0; for (const s of list) { if (await exportDayCard(s.id, n, d, true)) ok++; await new Promise(r => setTimeout(r, 300)); }
-  toast(`已导出 ${ok} 张打卡图`);
+function crc32(u8) { let c, t = crc32.t; if (!t) { t = crc32.t = new Uint32Array(256); for (let n = 0; n < 256; n++) { c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } } c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = t[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function makeZip(files) { // files: [{name, data:Uint8Array}]，仅存储不压缩
+  const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+  for (const f of files) {
+    const nm = enc.encode(f.name), crc = crc32(f.data), sz = f.data.length;
+    const h = new DataView(new ArrayBuffer(30)); h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint32(14, crc, true); h.setUint32(18, sz, true); h.setUint32(22, sz, true); h.setUint16(26, nm.length, true);
+    parts.push(h.buffer, nm, f.data);
+    const c = new DataView(new ArrayBuffer(46)); c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint32(16, crc, true); c.setUint32(20, sz, true); c.setUint32(24, sz, true); c.setUint16(28, nm.length, true); c.setUint32(42, off, true);
+    cen.push(c.buffer, nm); off += 30 + nm.length + sz;
+  }
+  const cs = cen.reduce((a, b) => a + b.byteLength, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cs, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...cen, e.buffer], { type: 'application/zip' });
 }
-
+async function exportDayCardsAll(n, d) {
+  const pool = UI.sel && UI.sel.size ? activeStudents().filter(s => UI.sel.has(s.id)) : activeStudents();
+  const list = pool.filter(s => fyOf3(getCk(s.id, n, d)) !== 'none');
+  const skip = pool.length - list.length;
+  if (!list.length) { toast(UI.sel && UI.sel.size ? '选中的学员今天都还没交费曼' : '今天还没有人交费曼', 'err'); return; }
+  const DN = ['周一', '周二', '周三', '周四'];
+  try {
+    const files = [];
+    for (const s of list) {
+      const svg = dayCardSVG({ name: publicName(s), n, d, lit: dayCardLit(s.id), msg: ENCOURAGE[Math.floor(Math.random() * ENCOURAGE.length)] });
+      files.push({ name: `打卡_${s.name}_W${n}${DN[d]}.png`, data: new Uint8Array(await (await svgToPNG(svg)).arrayBuffer()) });
+    }
+    if (files.length === 1) download(files[0].name, new Blob([files[0].data], { type: 'image/png' }));
+    else download(`打卡图_W${n}${DN[d]}_${files.length}张.zip`, makeZip(files));
+    toast(`已导出 ${files.length} 张打卡图${files.length > 1 ? '（压缩包）' : ''}${skip ? `，${skip} 人未交费曼已跳过` : ''}`);
+  } catch (e) { console.error(e); toast(`导出失败：${e.message}。请用 Chrome/Edge 打开。`, 'err'); }
+}
 /* ---------- 导出 PNG：报告 DOM → SVG foreignObject → canvas ---------- */
 async function htmlToPNG(html, { scale = 2, name = 'report.png' } = {}) {
   const host = $('#offscreen');
