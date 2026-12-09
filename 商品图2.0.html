@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>支点学情全景诊断 · 商品图2.0</title>
+<style>
+@font-face{font-family:Serif;src:url("fonts/NotoSerifSC-700.ttf");font-weight:700;font-display:block}
+@font-face{font-family:Sans;src:url("fonts/NotoSansSC-500.ttf");font-weight:500;font-display:block}
+@font-face{font-family:Sans;src:url("fonts/NotoSansSC-700.ttf");font-weight:700;font-display:block}
+@font-face{font-family:Sans;src:url("fonts/NotoSansSC-900.ttf");font-weight:900;font-display:block}
+@font-face{font-family:Num;src:url("fonts/Oswald-700.ttf");font-weight:700;font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:800px;height:800px;background:#0F1E3D;font-family:Sans,sans-serif}
+.cover{width:800px;height:800px;position:relative;overflow:hidden;background:#0F1E3D;color:#F6F1E8}
+.abs{position:absolute}
+.top-bar{left:56px;top:44px;display:flex;align-items:center}
+.top-bar img{height:30px;width:auto}
+.headline{left:0;width:100%;top:518px;text-align:center;font:700 74px/1.15 Serif,serif;letter-spacing:2px;color:#F6F1E8}
+.headline em{font-style:normal;color:#F26B1D}
+.meta{left:0;width:100%;top:614px;text-align:center;font:500 23px/1 Sans,sans-serif;letter-spacing:2px;color:rgba(246,241,232,.84)}
+.meta i{font-style:normal;color:#F26B1D;margin:0 10px;font-weight:700}
+.bottom-bar{left:56px;right:56px;bottom:34px;display:flex;justify-content:center;align-items:baseline;gap:24px}
+.amt{font:700 116px/.88 Num,sans-serif;color:#F26B1D;letter-spacing:-1px}
+.amt small{font:900 42px/1 Sans,sans-serif;margin-right:4px}
+.prod{font:900 36px/1 Sans,sans-serif;letter-spacing:2px;color:#F6F1E8}
+</style>
+</head>
+<body>
+<main class="cover" aria-label="支点学情全景诊断商品封面，9.9元，八维画像、学科分析、深度报告">
+  <svg class="abs" width="800" height="800" viewBox="0 0 800 800" style="left:0;top:0">
+    <defs>
+      <radialGradient id="glowB" cx="50%" cy="38%" r="42%">
+        <stop offset="0%" stop-color="#F26B1D" stop-opacity=".16"/>
+        <stop offset="60%" stop-color="#1E3566" stop-opacity=".22"/>
+        <stop offset="100%" stop-color="#0F1E3D" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="800" height="800" fill="url(#glowB)"/>
+
+    <!-- 工程观测框四角准星与顶底细线 -->
+    <g stroke="#F6F1E8" stroke-opacity=".22" stroke-width="1" fill="none">
+      <line x1="56" y1="94" x2="744" y2="94"/>
+      <line x1="56" y1="662" x2="744" y2="662"/>
+      <path d="M36 52V36H52 M748 36H764V52 M36 748V764H52 M748 764H764V748" stroke-opacity=".38" stroke-width="1.5"/>
+    </g>
+    <line x1="56" y1="94" x2="104" y2="94" stroke="#F26B1D" stroke-width="2"/>
+
+    <!-- 中央精密星盘 (中心 400, 300) -->
+    <g transform="translate(400 300)">
+      <circle r="158" fill="none" stroke="#F6F1E8" stroke-opacity=".2" stroke-width="1"/>
+      <circle r="148" fill="none" stroke="#F6F1E8" stroke-opacity=".1" stroke-width="1" stroke-dasharray="2 5"/>
+      <g stroke="#F6F1E8" stroke-opacity=".35" stroke-width="1">
+        <line y1="-158" y2="-149"/><line y1="-158" y2="-153" transform="rotate(15)"/><line y1="-158" y2="-153" transform="rotate(30)"/>
+        <line y1="-158" y2="-149" transform="rotate(45)"/><line y1="-158" y2="-153" transform="rotate(60)"/><line y1="-158" y2="-153" transform="rotate(75)"/>
+        <line y1="-158" y2="-149" transform="rotate(90)"/><line y1="-158" y2="-153" transform="rotate(105)"/><line y1="-158" y2="-153" transform="rotate(120)"/>
+        <line y1="-158" y2="-149" transform="rotate(135)"/><line y1="-158" y2="-153" transform="rotate(150)"/><line y1="-158" y2="-153" transform="rotate(165)"/>
+        <line y1="-158" y2="-149" transform="rotate(180)"/><line y1="-158" y2="-153" transform="rotate(195)"/><line y1="-158" y2="-153" transform="rotate(210)"/>
+        <line y1="-158" y2="-149" transform="rotate(225)"/><line y1="-158" y2="-153" transform="rotate(240)"/><line y1="-158" y2="-153" transform="rotate(255)"/>
+        <line y1="-158" y2="-149" transform="rotate(270)"/><line y1="-158" y2="-153" transform="rotate(285)"/><line y1="-158" y2="-153" transform="rotate(300)"/>
+        <line y1="-158" y2="-149" transform="rotate(315)"/><line y1="-158" y2="-153" transform="rotate(330)"/><line y1="-158" y2="-153" transform="rotate(345)"/>
+      </g>
+      <g fill="none" stroke="#F6F1E8" stroke-opacity=".13" stroke-width="1">
+        <circle r="34"/><circle r="68"/><circle r="102"/><circle r="136"/>
+      </g>
+      <g stroke="#F6F1E8" stroke-opacity=".22" stroke-width="1">
+        <line y1="-142" y2="142"/><line x1="-142" x2="142"/>
+        <line x1="-100" y1="-100" x2="100" y2="100"/>
+        <line x1="100" y1="-100" x2="-100" y2="100"/>
+      </g>
+
+      <polygon points="0,-126 80,-80 120,0 38,38 0,92 -56,56 -108,0 -84,-84"
+               fill="#F26B1D" fill-opacity=".16" stroke="#F26B1D" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="0" y1="0" x2="96" y2="96" stroke="#F26B1D" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <circle cx="38" cy="38" r="12" fill="none" stroke="#F26B1D" stroke-width="1.6"/>
+      <g fill="#F6F1E8">
+        <circle cx="0" cy="-126" r="5" fill="#F26B1D"/>
+        <circle cx="80" cy="-80" r="4"/>
+        <circle cx="120" cy="0" r="5" fill="#F26B1D"/>
+        <circle cx="38" cy="38" r="4.5" fill="#F26B1D"/>
+        <circle cx="0" cy="92" r="4"/>
+        <circle cx="-56" cy="56" r="4"/>
+        <circle cx="-108" cy="0" r="4"/>
+        <circle cx="-84" cy="-84" r="4"/>
+      </g>
+      <circle r="3" fill="#F6F1E8"/>
+
+      <g font-family="Sans,sans-serif" font-size="18" font-weight="500" fill="#F6F1E8" fill-opacity=".8" text-anchor="middle">
+        <text x="0" y="-172" fill-opacity="1" font-weight="700">语言</text>
+        <text x="132" y="-124">逻辑</text>
+        <text x="190" y="6" fill-opacity="1" font-weight="700">建构</text>
+        <text x="134" y="138" fill="#F26B1D" fill-opacity="1" font-weight="900">执行</text>
+        <text x="0" y="188">动力</text>
+        <text x="-132" y="138">状态</text>
+        <text x="-190" y="6">自信</text>
+        <text x="-132" y="-124">探究</text>
+      </g>
+    </g>
+  </svg>
+
+  <div class="abs top-bar">
+    <img src=".kilo/skills/shop-cover-design/logo_dark.png" alt="支点学习力学能中心">
+  </div>
+  <h1 class="abs headline">看见优势 <em>找准卡点</em></h1>
+  <div class="abs meta">八维画像<i>·</i>学科分析<i>·</i>深度报告</div>
+  <div class="abs bottom-bar">
+    <div class="amt"><small>¥</small>9.9</div>
+    <div class="prod">学情全景诊断</div>
+  </div>
+</main>
+</body>
+</html>
